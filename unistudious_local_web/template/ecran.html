@@ -225,35 +225,35 @@
 
 <!-- Display options added BEFORE ecran.js (French day headers + start time). No logic changed. -->
 <script>
-(function () {
-    var DAYS = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
-    var SLOT_MIN_TIME = '06:00:00';   // first hour shown in the week/day grid
+    (function () {
+        var DAYS = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+        var SLOT_MIN_TIME = '06:00:00';   // first hour shown in the week/day grid
 
-    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+        function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
-    function dayWithDate(arg) {
-        var d = arg.date.marker;
-        return DAYS[d.getUTCDay()] + ' ' + pad(d.getUTCDate()) + '/' + pad(d.getUTCMonth() + 1);
-    }
-    function dayOnly(arg) {
-        return DAYS[arg.date.marker.getUTCDay()];
-    }
-
-    var Original = FullCalendar.Calendar;
-    FullCalendar.Calendar = class extends Original {
-        constructor(el, options) {
-            options = options || {};
-            if (!options.slotMinTime) options.slotMinTime = SLOT_MIN_TIME;
-            if (!options.scrollTime) options.scrollTime = SLOT_MIN_TIME;
-            options.views = Object.assign({
-                timeGridWeek: { dayHeaderFormat: dayWithDate },
-                timeGridDay: { dayHeaderFormat: dayWithDate },
-                dayGridMonth: { dayHeaderFormat: dayOnly }
-            }, options.views || {});
-            super(el, options);
+        function dayWithDate(arg) {
+            var d = arg.date.marker;
+            return DAYS[d.getUTCDay()] + ' ' + pad(d.getUTCDate()) + '/' + pad(d.getUTCMonth() + 1);
         }
-    };
-})();
+        function dayOnly(arg) {
+            return DAYS[arg.date.marker.getUTCDay()];
+        }
+
+        var Original = FullCalendar.Calendar;
+        FullCalendar.Calendar = class extends Original {
+            constructor(el, options) {
+                options = options || {};
+                if (!options.slotMinTime) options.slotMinTime = SLOT_MIN_TIME;
+                if (!options.scrollTime) options.scrollTime = SLOT_MIN_TIME;
+                options.views = Object.assign({
+                    timeGridWeek: { dayHeaderFormat: dayWithDate },
+                    timeGridDay: { dayHeaderFormat: dayWithDate },
+                    dayGridMonth: { dayHeaderFormat: dayOnly }
+                }, options.views || {});
+                super(el, options);
+            }
+        };
+    })();
 </script>
 <script src="/static/js/ecran.js?v=6"></script>
 </body>

@@ -1401,3 +1401,466 @@ requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='unistudious.com', por
 2026-10-19 10:15:52 [ERROR] __main__ - Sync #5 failed.
 2026-10-22 10:02:56 [ERROR] __main__ - No internet connection. Cannot sync.
 2026-10-22 10:02:56 [ERROR] __main__ - Sync #30 failed.
+2026-10-27 01:10:24 [ERROR] __main__ - SYNC FAILED: HTTPSConnectionPool(host='unistudious.com', port=443): Read timed out. (read timeout=30)
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 446, in _make_request
+    six.raise_from(e, None)
+  File "<string>", line 3, in raise_from
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 441, in _make_request
+    httplib_response = conn.getresponse()
+  File "/usr/lib/python3.10/http/client.py", line 1404, in getresponse
+    response.begin()
+  File "/usr/lib/python3.10/http/client.py", line 323, in begin
+    version, status, reason = self._read_status()
+  File "/usr/lib/python3.10/http/client.py", line 284, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+  File "/usr/lib/python3.10/socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+  File "/usr/lib/python3.10/ssl.py", line 1303, in recv_into
+    return self.read(nbytes, buffer)
+  File "/usr/lib/python3.10/ssl.py", line 1159, in read
+    return self._sslobj.read(len, buffer)
+TimeoutError: The read operation timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 439, in send
+    resp = conn.urlopen(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 756, in urlopen
+    retries = retries.increment(
+  File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 534, in increment
+    raise six.reraise(type(error), error, _stacktrace)
+  File "/usr/lib/python3/dist-packages/six.py", line 719, in reraise
+    raise value
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 700, in urlopen
+    httplib_response = self._make_request(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 448, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 337, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='unistudious.com', port=443): Read timed out. (read timeout=30)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/sync_manager.py", line 106, in sync_data_once
+    data = fetcher.fetch_data(since_date=since_date)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 54, in fetch_data
+    data = self._post_with_form_data(self.whats_new_endpoint, payload)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 95, in _post_with_form_data
+    response = requests.post(
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 119, in post
+    return request('post', url, data=data, json=json, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 61, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 544, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 657, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 529, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='unistudious.com', port=443): Read timed out. (read timeout=30)
+2026-10-27 01:10:24 [ERROR] __main__ - Sync #910 failed.
+2026-10-27 03:23:36 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-27 03:23:36 [ERROR] __main__ - Sync #1041 failed.
+2026-10-28 07:02:15 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 07:02:15 [ERROR] __main__ - Sync #2672 failed.
+2026-10-28 07:05:37 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 07:05:37 [ERROR] __main__ - Sync #2675 failed.
+2026-10-28 12:24:39 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 12:24:39 [ERROR] __main__ - Sync #2988 failed.
+2026-10-28 12:27:04 [ERROR] __main__ - SYNC FAILED: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc0806b83a0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 169, in _new_conn
+    conn = connection.create_connection(
+  File "/usr/lib/python3/dist-packages/urllib3/util/connection.py", line 73, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 700, in urlopen
+    httplib_response = self._make_request(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 383, in _make_request
+    self._validate_conn(conn)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 1029, in _validate_conn
+    conn.connect()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 353, in connect
+    conn = self._new_conn()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 181, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPSConnection object at 0x7bc0806b83a0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 439, in send
+    resp = conn.urlopen(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 756, in urlopen
+    retries = retries.increment(
+  File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 576, in increment
+    raise MaxRetryError(_pool, url, error or ResponseError(cause))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc0806b83a0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/sync_manager.py", line 106, in sync_data_once
+    data = fetcher.fetch_data(since_date=since_date)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 54, in fetch_data
+    data = self._post_with_form_data(self.whats_new_endpoint, payload)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 95, in _post_with_form_data
+    response = requests.post(
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 119, in post
+    return request('post', url, data=data, json=json, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 61, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 544, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 657, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 516, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc0806b83a0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+2026-10-28 12:27:04 [ERROR] __main__ - Sync #2989 failed.
+2026-10-28 12:28:19 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 12:28:19 [ERROR] __main__ - Sync #2990 failed.
+2026-10-28 12:32:49 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 12:32:49 [ERROR] __main__ - Sync #2993 failed.
+2026-10-28 12:34:09 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 12:34:09 [ERROR] __main__ - Sync #2994 failed.
+2026-10-28 12:36:37 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 12:36:37 [ERROR] __main__ - Sync #2996 failed.
+2026-10-28 12:37:57 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 12:37:57 [ERROR] __main__ - Sync #2997 failed.
+2026-10-28 12:49:41 [ERROR] __main__ - SYNC FAILED: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7bc08070c1f0>, 'Connection to unistudious.com timed out. (connect timeout=30)'))
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 169, in _new_conn
+    conn = connection.create_connection(
+  File "/usr/lib/python3/dist-packages/urllib3/util/connection.py", line 96, in create_connection
+    raise err
+  File "/usr/lib/python3/dist-packages/urllib3/util/connection.py", line 86, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 700, in urlopen
+    httplib_response = self._make_request(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 383, in _make_request
+    self._validate_conn(conn)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 1029, in _validate_conn
+    conn.connect()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 353, in connect
+    conn = self._new_conn()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 174, in _new_conn
+    raise ConnectTimeoutError(
+urllib3.exceptions.ConnectTimeoutError: (<urllib3.connection.HTTPSConnection object at 0x7bc08070c1f0>, 'Connection to unistudious.com timed out. (connect timeout=30)')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 439, in send
+    resp = conn.urlopen(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 756, in urlopen
+    retries = retries.increment(
+  File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 576, in increment
+    raise MaxRetryError(_pool, url, error or ResponseError(cause))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7bc08070c1f0>, 'Connection to unistudious.com timed out. (connect timeout=30)'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/sync_manager.py", line 106, in sync_data_once
+    data = fetcher.fetch_data(since_date=since_date)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 54, in fetch_data
+    data = self._post_with_form_data(self.whats_new_endpoint, payload)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 95, in _post_with_form_data
+    response = requests.post(
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 119, in post
+    return request('post', url, data=data, json=json, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 61, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 544, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 657, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 504, in send
+    raise ConnectTimeout(e, request=request)
+requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7bc08070c1f0>, 'Connection to unistudious.com timed out. (connect timeout=30)'))
+2026-10-28 12:49:41 [ERROR] __main__ - Sync #3003 failed.
+2026-10-28 12:50:55 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 12:50:55 [ERROR] __main__ - Sync #3004 failed.
+2026-10-28 12:53:28 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 12:53:28 [ERROR] __main__ - Sync #3006 failed.
+2026-10-28 12:55:48 [ERROR] __main__ - SYNC FAILED: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc0806a2bf0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 169, in _new_conn
+    conn = connection.create_connection(
+  File "/usr/lib/python3/dist-packages/urllib3/util/connection.py", line 73, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 700, in urlopen
+    httplib_response = self._make_request(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 383, in _make_request
+    self._validate_conn(conn)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 1029, in _validate_conn
+    conn.connect()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 353, in connect
+    conn = self._new_conn()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 181, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPSConnection object at 0x7bc0806a2bf0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 439, in send
+    resp = conn.urlopen(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 756, in urlopen
+    retries = retries.increment(
+  File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 576, in increment
+    raise MaxRetryError(_pool, url, error or ResponseError(cause))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc0806a2bf0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/sync_manager.py", line 106, in sync_data_once
+    data = fetcher.fetch_data(since_date=since_date)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 54, in fetch_data
+    data = self._post_with_form_data(self.whats_new_endpoint, payload)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 95, in _post_with_form_data
+    response = requests.post(
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 119, in post
+    return request('post', url, data=data, json=json, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 61, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 544, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 657, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 516, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc0806a2bf0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+2026-10-28 12:55:48 [ERROR] __main__ - Sync #3007 failed.
+2026-10-28 12:57:08 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 12:57:08 [ERROR] __main__ - Sync #3008 failed.
+2026-10-28 13:01:43 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 13:01:43 [ERROR] __main__ - Sync #3011 failed.
+2026-10-28 13:06:41 [ERROR] __main__ - SYNC FAILED: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc0806a3ee0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 169, in _new_conn
+    conn = connection.create_connection(
+  File "/usr/lib/python3/dist-packages/urllib3/util/connection.py", line 73, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 700, in urlopen
+    httplib_response = self._make_request(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 383, in _make_request
+    self._validate_conn(conn)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 1029, in _validate_conn
+    conn.connect()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 353, in connect
+    conn = self._new_conn()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 181, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPSConnection object at 0x7bc0806a3ee0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 439, in send
+    resp = conn.urlopen(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 756, in urlopen
+    retries = retries.increment(
+  File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 576, in increment
+    raise MaxRetryError(_pool, url, error or ResponseError(cause))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc0806a3ee0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/sync_manager.py", line 106, in sync_data_once
+    data = fetcher.fetch_data(since_date=since_date)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 54, in fetch_data
+    data = self._post_with_form_data(self.whats_new_endpoint, payload)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 95, in _post_with_form_data
+    response = requests.post(
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 119, in post
+    return request('post', url, data=data, json=json, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 61, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 544, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 657, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 516, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc0806a3ee0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+2026-10-28 13:06:41 [ERROR] __main__ - Sync #3013 failed.
+2026-10-28 13:08:01 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 13:08:01 [ERROR] __main__ - Sync #3014 failed.
+2026-10-28 13:09:22 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 13:09:22 [ERROR] __main__ - Sync #3015 failed.
+2026-10-28 13:10:42 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 13:10:42 [ERROR] __main__ - Sync #3016 failed.
+2026-10-28 13:12:02 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 13:12:02 [ERROR] __main__ - Sync #3017 failed.
+2026-10-28 13:14:33 [ERROR] __main__ - SYNC FAILED: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc0806a3b80>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 169, in _new_conn
+    conn = connection.create_connection(
+  File "/usr/lib/python3/dist-packages/urllib3/util/connection.py", line 73, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 700, in urlopen
+    httplib_response = self._make_request(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 383, in _make_request
+    self._validate_conn(conn)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 1029, in _validate_conn
+    conn.connect()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 353, in connect
+    conn = self._new_conn()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 181, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPSConnection object at 0x7bc0806a3b80>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 439, in send
+    resp = conn.urlopen(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 756, in urlopen
+    retries = retries.increment(
+  File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 576, in increment
+    raise MaxRetryError(_pool, url, error or ResponseError(cause))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc0806a3b80>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/sync_manager.py", line 106, in sync_data_once
+    data = fetcher.fetch_data(since_date=since_date)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 54, in fetch_data
+    data = self._post_with_form_data(self.whats_new_endpoint, payload)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 95, in _post_with_form_data
+    response = requests.post(
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 119, in post
+    return request('post', url, data=data, json=json, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 61, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 544, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 657, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 516, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc0806a3b80>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+2026-10-28 13:14:33 [ERROR] __main__ - Sync #3018 failed.
+2026-10-28 13:15:53 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 13:15:53 [ERROR] __main__ - Sync #3019 failed.
+2026-10-28 13:19:49 [ERROR] __main__ - SYNC FAILED: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc080711060>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 169, in _new_conn
+    conn = connection.create_connection(
+  File "/usr/lib/python3/dist-packages/urllib3/util/connection.py", line 73, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 700, in urlopen
+    httplib_response = self._make_request(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 383, in _make_request
+    self._validate_conn(conn)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 1029, in _validate_conn
+    conn.connect()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 353, in connect
+    conn = self._new_conn()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 181, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPSConnection object at 0x7bc080711060>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 439, in send
+    resp = conn.urlopen(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 756, in urlopen
+    retries = retries.increment(
+  File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 576, in increment
+    raise MaxRetryError(_pool, url, error or ResponseError(cause))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc080711060>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/sync_manager.py", line 106, in sync_data_once
+    data = fetcher.fetch_data(since_date=since_date)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 54, in fetch_data
+    data = self._post_with_form_data(self.whats_new_endpoint, payload)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 95, in _post_with_form_data
+    response = requests.post(
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 119, in post
+    return request('post', url, data=data, json=json, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 61, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 544, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 657, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 516, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='unistudious.com', port=443): Max retries exceeded with url: /slc/get-whats-news (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7bc080711060>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))
+2026-10-28 13:19:49 [ERROR] __main__ - Sync #3021 failed.
+2026-10-28 13:21:09 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 13:21:09 [ERROR] __main__ - Sync #3022 failed.
+2026-10-28 13:22:29 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 13:22:29 [ERROR] __main__ - Sync #3023 failed.
+2026-10-28 13:23:49 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 13:23:49 [ERROR] __main__ - Sync #3024 failed.
+2026-10-28 13:25:06 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 13:25:06 [ERROR] __main__ - Sync #3025 failed.
+2026-10-28 13:28:53 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 13:28:53 [ERROR] __main__ - Sync #3028 failed.
+2026-10-28 13:30:08 [ERROR] __main__ - No internet connection. Cannot sync.
+2026-10-28 13:30:08 [ERROR] __main__ - Sync #3029 failed.
+2026-10-28 14:32:23 [ERROR] __main__ - SYNC FAILED: 500 Server Error: Internal Server Error for url: https://unistudious.com/slc/get-whats-news
+Traceback (most recent call last):
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/sync_manager.py", line 106, in sync_data_once
+    data = fetcher.fetch_data(since_date=since_date)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 54, in fetch_data
+    data = self._post_with_form_data(self.whats_new_endpoint, payload)
+  File "/home/kernelsipc/Bureau/unistudious_local/sync_data_local_server/sync/data_fetcher.py", line 124, in _post_with_form_data
+    response.raise_for_status()
+  File "/usr/lib/python3/dist-packages/requests/models.py", line 943, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://unistudious.com/slc/get-whats-news
+2026-10-28 14:32:23 [ERROR] __main__ - Sync #3090 failed.

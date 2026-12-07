@@ -937,45 +937,38 @@ def check_room_id(room_id):
 
 @calendar_bp.route('/get-calendar-room/<int:room_id>', methods=['GET'])
 def get_calendar_room(room_id):
-	try:
-		print(room_id)
-		# Validate room exists first
-		if not check_room_id(room_id):
-			return jsonify({"Message": "Room not found"}), 404
+    try:
+       # Validate room exists first
+       if not check_room_id(room_id):
+          return jsonify({"Message": "Room not found"}), 404
 
-		query = """
+       query = """
             SELECT r.*, u.username
             FROM relation_calander_group_session r
             INNER JOIN session s ON r.session_id = s.id
             LEFT JOIN user u ON r.teacher_id = u.id
             WHERE r.room_id = %s
               AND r.enabled = 1
-              AND s.enabled = 1 
+              AND s.enabled = 1
+              AND r.type = 'P'
         """
-		values = (room_id,)
-		result = Database.execute_query(query, values)
-		print(result)
-		if result and len(result) > 0:
-			# Convert datetime objects to ISO format strings
-			for item in result:
-				if 'start_time' in item and item['start_time']:
-					item['start_time'] = item['start_time'].isoformat()
-				if 'end_time' in item and item['end_time']:
-					item['end_time'] = item['end_time'].isoformat()
-				if 'created_at' in item and item['created_at']:
-					item['created_at'] = item['created_at'].isoformat()
-				if 'updated_at' in item and item['updated_at']:
-					item['updated_at'] = item['updated_at'].isoformat()
-				if 'timestamp' in item and item['timestamp']:
-					item['timestamp'] = item['timestamp'].isoformat()
+       values = (room_id,)
+       result = Database.execute_query(query, values)
 
-			return jsonify({"Message": "Successfully got calendar room", "Data": result}), 200
-		else:
-			return jsonify({"Message": "No calendar data found for this room"}), 404
+       if result and len(result) > 0:
+          # Convert datetime objects to ISO format strings
+          for item in result:
+             for key in ('start_time', 'end_time', 'created_at', 'updated_at', 'timestamp'):
+                if key in item and item[key]:
+                   item[key] = item[key].isoformat()
 
-	except Exception as e:
-		print(f"Error in get_calendar_room: {e}")
-		return jsonify({"Message": f"Error: {e} coming from get calendar room"}), 500
+          return jsonify({"Message": "Successfully got calendar room", "Data": result}), 200
+       else:
+          return jsonify({"Message": "No calendar data found for this room"}), 404
+
+    except Exception as e:
+       print(f"Error in get_calendar_room: {e}")
+       return jsonify({"Message": f"Error: {e} coming from get calendar room"}), 500
 
 
 # =======================================
@@ -2197,15 +2190,15 @@ def get_room_id(door_id):
 
 @calendar_bp.route('/get-calendar-door/<string:door_id>', methods=['GET'])
 def get_calendar_door(door_id):
-	try:
-		if not check_door_id(door_id):
-			return jsonify({"Message": "Door not found"}), 404
+    try:
+       if not check_door_id(door_id):
+          return jsonify({"Message": "Door not found"}), 404
 
-		room_id = get_room_id(door_id)
-		if room_id is None:
-			return jsonify({"Message": "No room linked to this door"}), 404
+       room_id = get_room_id(door_id)
+       if room_id is None:
+          return jsonify({"Message": "No room linked to this door"}), 404
 
-		query = """
+       query = """
             SELECT r.*, u.username
             FROM relation_calander_group_session r
             JOIN session s ON r.session_id = s.id AND s.enabled = 1
@@ -2220,30 +2213,22 @@ def get_calendar_door(door_id):
                   )
             ORDER BY r.start_time ASC
         """
-		values = (room_id,)
-		result = Database.execute_query(query, values)
+       values = (room_id,)
+       result = Database.execute_query(query, values)
 
-		if result and len(result) > 0:
-			for item in result:
-				if 'start_time' in item and item['start_time']:
-					item['start_time'] = item['start_time'].isoformat()
-				if 'end_time' in item and item['end_time']:
-					item['end_time'] = item['end_time'].isoformat()
-				if 'created_at' in item and item['created_at']:
-					item['created_at'] = item['created_at'].isoformat()
-				if 'updated_at' in item and item['updated_at']:
-					item['updated_at'] = item['updated_at'].isoformat()
-				if 'timestamp' in item and item['timestamp']:
-					item['timestamp'] = item['timestamp'].isoformat()
+       if result and len(result) > 0:
+          for item in result:
+             for key in ('start_time', 'end_time', 'created_at', 'updated_at', 'timestamp'):
+                if key in item and item[key]:
+                   item[key] = item[key].isoformat()
 
-			return jsonify({"Message": "Successfully got calendar door", "Data": result}), 200
-		else:
-			return jsonify({"Message": "No calendar data found for this door"}), 404
+          return jsonify({"Message": "Successfully got calendar door", "Data": result}), 200
+       else:
+          return jsonify({"Message": "No calendar data found for this door"}), 404
 
-	except Exception as e:
-		print(f"Error in get_calendar_door: {e}")
-		return jsonify({"Message": f"Error: {e} coming from get calendar door"}), 500
-
+    except Exception as e:
+       print(f"Error in get_calendar_door: {e}")
+       return jsonify({"Message": f"Error: {e} coming from get calendar door"}), 500
 
 @calendar_bp.route('/get-calender-moderateur/<int:session_id>/<int:account_id>', methods=['GET'])
 def get_calander_moderateur(session_id, account_id):
